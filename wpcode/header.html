@@ -1674,3 +1674,11 @@ html body .zp-hero .btns{gap:10px!important}
 html body .zp-hero .btns .btn{padding-left:14px!important;padding-right:14px!important;font-size:14px!important;white-space:nowrap}
 }
 </style><!-- ZP-HERO-FIT END -->
+<!-- ZP-TOUCH-FIX START --><style id="zp-touch-fix">
+/* ZP-TOUCH-FIX: phones and tablets paint translucent cards cleanly (no stripes) */
+@media (hover:none),(max-width:980px){
+html body .zp-page .rv{transform:none!important;transition:opacity .7s ease!important}
+html body .zp-page .dark .zp-scard{background:rgb(18,41,53)!important;transform:none!important;will-change:auto!important;backface-visibility:hidden}
+html body .zp-page .dark .zp-scard:hover{transform:none!important;background:rgb(18,41,53)!important}
+}
+</style><!-- ZP-TOUCH-FIX END -->

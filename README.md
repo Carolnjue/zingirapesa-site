@@ -19,4 +19,4 @@ Related: the My Canopy mentorship platform plugin is in [Carolnjue/zingira-canop
 ## Changes
 
 Site-wide fixes are added to `wpcode/header.html` as marked blocks, for example
-`<!-- ZP-HERO-FIT START --> … <!-- ZP-HERO-FIT END -->` (home hero layout on phones and tablets).
+`<!-- ZP-HERO-FIT START --> … <!-- ZP-HERO-FIT END -->` (home hero layout on phones and tablets) and `ZP-TOUCH-FIX` (clean service cards on phones).
