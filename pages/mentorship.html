@@ -1,0 +1,305 @@
+
+<style>
+#zp-mentorship [hidden]{display:none!important}
+#zp-mentorship .zm-role{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 18px}#zp-mentorship .zm-role label{margin:0!important;cursor:pointer}#zp-mentorship .zm-role input{position:absolute;opacity:0;pointer-events:none}#zp-mentorship .zm-role span{display:block;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(17,48,63,.16);background:#fff;font-size:13.5px;font-weight:400;color:var(--mute);line-height:1.35;transition:all .2s}#zp-mentorship .zm-role b{display:block;font-size:16px;color:var(--ink)!important;margin-bottom:2px}#zp-mentorship .zm-role input:checked+span{border-color:var(--life);background:#EEF7F0;box-shadow:0 0 0 3px rgba(46,154,77,.18)}#zp-mentorship .zm-role input:focus-visible+span{outline:2px solid var(--water);outline-offset:2px}#zp-mentorship .zm-bad input,#zp-mentorship .zm-bad select,#zp-mentorship .zm-bad textarea{border-color:#C0392B!important;box-shadow:0 0 0 3px rgba(192,57,43,.15)!important}#zp-mentorship .zm-pick.zm-bad span{border-color:#C0392B}#zp-mentorship #zpm-consent-l.zm-bad span{color:#C0392B}#zp-mentorship .zm-msg{margin:6px 0 14px;padding:12px 14px;border-radius:12px;background:#FDECEA;border:1px solid #F0B8B0;color:#8E2A1F!important;font-weight:600;font-size:14.5px}
+
+#zp-mentorship .c b{overflow-wrap:anywhere}
+#zp-mentorship .zm-who{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+#zp-mentorship .zm-who .lead{margin:18px 0 26px}
+#zp-mentorship .zm-promise{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#zp-mentorship .zm-promise li{display:flex;gap:14px;align-items:flex-start}
+#zp-mentorship .zm-promise .tk{width:30px;height:30px;border-radius:50%;background:var(--life-l);color:var(--life-d)!important;display:grid;place-items:center;flex-shrink:0}
+#zp-mentorship .zm-promise .tk svg{width:15px;height:15px}
+#zp-mentorship .zm-promise b{color:var(--ink)!important}
+#zp-mentorship .zm-people{display:grid;gap:16px}
+#zp-mentorship .zm-person{position:relative;display:flex;gap:18px;align-items:center;padding:22px 24px;border-radius:20px;background:#fff;border:1px solid rgba(17,48,63,.09);box-shadow:0 18px 40px -28px rgba(8,32,45,.45);transition:transform .3s,box-shadow .3s}
+#zp-mentorship .zm-person:hover{transform:translateY(-3px);box-shadow:0 26px 50px -26px rgba(8,32,45,.5)}
+#zp-mentorship .zm-person .n{font-family:var(--hf,serif);font-size:38px;line-height:1;color:var(--c);min-width:52px}
+#zp-mentorship .zm-person h4{margin:0 0 4px;font-size:18px}
+#zp-mentorship .zm-person p{margin:0;font-size:15px;color:var(--mute)}
+#zp-mentorship .zm-person::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+#zp-mentorship .zm-areas{background:var(--paper,#F6F3EC)}
+#zp-mentorship .zm-x{display:grid;grid-template-columns:330px 1fr;gap:28px;margin-top:40px}
+#zp-mentorship .zm-tabs{display:grid;gap:10px;align-content:start}
+#zp-mentorship .zm-tab{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid rgba(17,48,63,.1);background:#fff;cursor:pointer;font:inherit;color:var(--ink);transition:all .25s}
+#zp-mentorship .zm-tab .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)!important;flex-shrink:0;transition:all .25s}
+#zp-mentorship .zm-tab .ic svg{width:21px;height:21px}
+#zp-mentorship .zm-tab small{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+#zp-mentorship .zm-tab b{display:block;font-size:15.5px;line-height:1.3}
+#zp-mentorship .zm-tab:hover{border-color:var(--c);transform:translateX(3px)}
+#zp-mentorship .zm-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#zp-mentorship .zm-tab[aria-selected="true"] b{color:#fff!important}
+#zp-mentorship .zm-tab[aria-selected="true"] small{color:rgba(255,255,255,.6)}
+#zp-mentorship .zm-tab[aria-selected="true"] .ic{background:var(--c);color:#fff!important}
+#zp-mentorship .zm-panel{border-radius:26px;background:#fff;border:1px solid rgba(17,48,63,.09);box-shadow:0 30px 60px -40px rgba(8,32,45,.55);overflow:hidden}
+#zp-mentorship .zm-panel .top{padding:34px 38px 26px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,#fff),#fff 70%);border-bottom:1px solid rgba(17,48,63,.07)}
+#zp-mentorship .zm-panel .k{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--c)!important}
+#zp-mentorship .zm-panel h3{font-family:var(--hf,serif);font-size:32px;line-height:1.15;margin:10px 0 10px}
+#zp-mentorship .zm-panel .top p{margin:0;font-size:17px;color:var(--ink2,#3b5563);max-width:60ch}
+#zp-mentorship .zm-months{display:grid;grid-template-columns:repeat(3,1fr)}
+#zp-mentorship .zm-m{padding:26px 28px 30px;position:relative}
+#zp-mentorship .zm-m+.zm-m{border-left:1px dashed rgba(17,48,63,.14)}
+#zp-mentorship .zm-m .st{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:700}
+#zp-mentorship .zm-m .st i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff!important;font-style:normal;font-size:13px;font-weight:800;letter-spacing:0}
+#zp-mentorship .zm-m h4{margin:14px 0 8px;font-size:18px;line-height:1.3}
+#zp-mentorship .zm-m p{margin:0;font-size:15px;color:var(--mute)}
+#zp-mentorship .zm-panel .ft{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding:18px 38px;background:#FBFAF6;border-top:1px solid rgba(17,48,63,.07);font-size:14.5px;color:var(--mute)}
+#zp-mentorship .zm-panel .ft a{font-weight:700;color:var(--c)!important;text-decoration:none}
+#zp-mentorship .zm-fade{animation:zmIn .35s ease}
+@keyframes zmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#zp-mentorship .zm-gets{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+#zp-mentorship .zm-get{padding:28px 24px;border-radius:22px;background:#fff;border:1px solid rgba(17,48,63,.09);transition:transform .3s,box-shadow .3s}
+#zp-mentorship .zm-get:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(8,32,45,.5)}
+#zp-mentorship .zm-get .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c)!important;margin-bottom:18px}
+#zp-mentorship .zm-get .ic svg{width:24px;height:24px}
+#zp-mentorship .zm-get h4{margin:0 0 8px;font-size:18px}
+#zp-mentorship .zm-get p{margin:0;font-size:15px;color:var(--mute)}
+#zp-mentorship .zm-net{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+#zp-mentorship .zm-net ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#zp-mentorship .zm-net li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#C9D8DF}
+#zp-mentorship .zm-net li b{color:#fff!important;display:block;margin-bottom:2px}
+#zp-mentorship .zm-net li .d{width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:7px;flex-shrink:0;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 25%,transparent)}
+#zp-mentorship .zm-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 18px}
+#zp-mentorship .zm-pick label{margin:0!important;cursor:pointer}
+#zp-mentorship .zm-pick input{position:absolute;opacity:0;pointer-events:none}
+#zp-mentorship .zm-pick span{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(17,48,63,.14);background:#fff;font-weight:600;font-size:14.5px;line-height:1.3;transition:all .2s}
+#zp-mentorship .zm-pick span i{width:10px;height:10px;border-radius:50%;background:var(--c);flex-shrink:0}
+#zp-mentorship .zm-pick input:checked+span{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+#zp-mentorship .zm-pick input:focus-visible+span{outline:2px solid var(--water);outline-offset:2px}
+#zp-mentorship .zm-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+#zp-mentorship .zm-tier{position:relative;padding:32px 28px;border-radius:24px;background:#fff;border:1px solid rgba(17,48,63,.1);display:flex;flex-direction:column}
+#zp-mentorship .zm-tier.hi{background:var(--ink);color:#C9D8DF;border-color:var(--ink)}
+#zp-mentorship .zm-tier.hi h4,#zp-mentorship .zm-tier.hi .big{color:#fff!important}
+#zp-mentorship .zm-tier .tag{position:absolute;top:-12px;left:28px;padding:5px 12px;border-radius:99px;background:var(--gold);color:#08202D!important;font-size:12px;font-weight:700;letter-spacing:.06em}
+#zp-mentorship .zm-tier h4{margin:0;font-size:20px}
+#zp-mentorship .zm-tier .big{font-family:var(--hf,serif);font-size:44px;line-height:1;margin:16px 0 4px;color:var(--ink)}
+#zp-mentorship .zm-tier .big small{font-size:16px;font-family:inherit}
+#zp-mentorship .zm-tier ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px}
+#zp-mentorship .zm-tier li{padding-left:22px;position:relative}
+#zp-mentorship .zm-tier li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:50%;background:var(--life)}
+#zp-mentorship .zm-gives{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+#zp-mentorship .zm-gives div{padding:20px 22px;border-radius:18px;background:var(--paper,#F6F3EC)}
+#zp-mentorship .zm-gives b{display:block;color:var(--ink)!important;margin-bottom:4px}
+#zp-mentorship .zm-gives p{margin:0;font-size:14.5px;color:var(--mute)}
+html body #zp-mentorship .dark .zp-tl .st p{color:#B7CAD3!important}html body #zp-mentorship .dark .zp-tl .st h4{color:#fff!important}
+html body #zp-mentorship .zp-tl::before{background:linear-gradient(90deg,var(--air),var(--water) 28%,var(--life) 52%,var(--gold) 76%,var(--soil))!important}
+@media(min-width:981px){#zp-mentorship .zp-tl{grid-template-columns:repeat(5,1fr)}#zp-mentorship .zp-tl .st h4{font-size:19px!important}}
+@media(max-width:1000px){#zp-mentorship .zm-gets{grid-template-columns:1fr 1fr}#zp-mentorship .zm-x{grid-template-columns:1fr}#zp-mentorship .zm-tabs{grid-template-columns:repeat(3,1fr)}#zp-mentorship .zm-tab{flex-direction:column;align-items:flex-start;gap:10px}}
+@media(max-width:860px){#zp-mentorship .zm-who,#zp-mentorship .zm-net{grid-template-columns:1fr;gap:32px}#zp-mentorship .zm-tiers,#zp-mentorship .zm-gives{grid-template-columns:1fr}#zp-mentorship .zm-months{grid-template-columns:1fr}#zp-mentorship .zm-m+.zm-m{border-left:0;border-top:1px dashed rgba(17,48,63,.14)}}
+@media(max-width:600px){#zp-mentorship .zm-tabs{grid-template-columns:1fr 1fr}#zp-mentorship .zm-tab{padding:12px}#zp-mentorship .zm-tab b{font-size:14px}#zp-mentorship .zm-gets,#zp-mentorship .zm-pick{grid-template-columns:1fr}#zp-mentorship .zm-panel .top,#zp-mentorship .zm-m{padding-left:22px;padding-right:22px}#zp-mentorship .zm-panel .ft{padding:16px 22px}#zp-mentorship .zm-panel h3{font-size:26px}}
+</style>
+<div class="zp-page" id="zp-mentorship">
+
+<section class="zp-ph">
+<div class="bgi" style="background-image:url('https://zingirapesa.com/wp-content/uploads/2026/11/zp-nature-sunlit-tree-scaled.webp')"></div><div class="wrap">
+<div class="crumb rv"><a href="/">Home</a><span>/</span><span>Mentorship</span></div>
+<h1 class="rv">From seedling <span class="gold">to canopy.</span></h1>
+<p class="sub rv">Zingira Pesa&rsquo;s youth mentorship programme for Africa&rsquo;s next generation of nature and climate professionals. Over 90 days, each mentee works with a practitioner on a live project in their own community, in one of our six practice areas.</p>
+<div class="chips rv"><span style="--c:var(--life)"><i></i>Fully funded</span><span style="--c:var(--water)"><i></i>90-day programme</span><span style="--c:var(--soil)"><i></i>Six practice areas</span><span style="--c:var(--air)"><i></i>Community-based</span></div>
+<div class="rv" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:26px"><a class="btn btn-life" href="#apply">Apply now <svg><use href="#zi-arrow" /></svg></a><a class="btn btn-ghost" href="#areas">View the six pathways</a></div>
+</div><div class="bar4"><i></i><i></i><i></i><i></i></div></section>
+
+<nav class="zp-subnav" aria-label="On this page"><div class="wrap"><a href="#who" style="--c:var(--life)">Who it&rsquo;s for</a><a href="#areas" style="--c:var(--water)">Six areas</a><a href="#how" style="--c:var(--soil)">How it works</a><a href="#outcomes" style="--c:var(--air)">Outcomes</a><a href="#apply" style="--c:var(--life)">Apply</a><a href="#sponsor" style="--c:var(--gold)">Sponsor a cohort</a><a href="#faq" style="--c:var(--water)">FAQ</a></div></nav>
+
+<section id="who"><div class="wrap"><div class="zm-who">
+<div>
+<span class="eyebrow rv"><i><b></b><b></b><b></b><b></b></i>Who it&rsquo;s for</span>
+<h2 class="h2 rv">Building Africa&rsquo;s <span class="gold">grassroots green workforce.</span></h2>
+<p class="lead rv d1">Investment in Africa&rsquo;s forests, farmland, water and biodiversity is growing, yet projects often lack skilled people on the ground. Seedling to Canopy prepares young people to measure, plan and lead nature-based work in their own communities, and to earn a living from it.</p>
+<ul class="zm-promise rv d2">
+<li><span class="tk"><svg><use href="#zi-check" /></svg></span><span><b>Practitioner mentorship.</b> One-to-one guidance from Zingira Pesa specialists with field and policy experience across Africa.</span></li>
+<li><span class="tk"><svg><use href="#zi-check" /></svg></span><span><b>Applied, local projects.</b> Each mentee completes work modelled on our client assignments, in their own landscape.</span></li>
+<li><span class="tk"><svg><use href="#zi-check" /></svg></span><span><b>A pathway to livelihoods.</b> Graduates leave with a portfolio, a professional network and a defined route to paid work or funding.</span></li>
+</ul>
+</div>
+<div class="zm-people">
+<div class="zm-person rv" style="--c:var(--life)"><span class="n">01</span><div><h4>Secondary-school leavers</h4><p>Young people preparing for their next step who want practical skills and early direction in the green economy.</p></div></div>
+<div class="zm-person rv d1" style="--c:var(--water)"><span class="n">02</span><div><h4>University and college graduates</h4><p>Graduates of any discipline, from forestry and agriculture to economics, law or IT, seeking professional experience.</p></div></div>
+<div class="zm-person rv d2" style="--c:var(--soil)"><span class="n">03</span><div><h4>Young entrepreneurs and community leaders</h4><p>Founders of youth groups, tree nurseries or green enterprises who need strategy, mentorship and access to finance.</p></div></div>
+</div>
+</div></div></section>
+
+<section class="zm-areas" id="areas"><div class="wrap">
+<div class="sec-head"><div class="rv"><span class="eyebrow"><i><b></b><b></b><b></b><b></b></i>Six areas</span><h2 class="h2">Six practice areas, <span class="gold">one pathway each.</span></h2></div><p class="lead rv d1">Each pathway mirrors one of Zingira Pesa&rsquo;s six practices. Mentees select one area, and their mentor tailors the 90 days to their skills, interests and location.</p></div>
+<div class="zm-x">
+<div class="zm-tabs" role="tablist" aria-label="Six areas" id="zm-tabs"></div>
+<div class="zm-panel" id="zm-panel" role="tabpanel" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section class="dark" id="how"><div class="wrap">
+<div class="sec-head"><div class="rv"><span class="eyebrow"><i><b></b><b></b><b></b><b></b></i>How it works</span><h2 class="h2">Ninety days, <span class="gold">step by step.</span></h2></div><p class="lead rv d1">Around three hours a week, with a monthly 30-minute mentor session and a brief progress update every two weeks.</p></div>
+<div class="zp-tl">
+<div class="st rv" style="--c:var(--air)"><div class="d">1</div><span class="y">Week 0</span><h4 style="color:#fff">Apply</h4><p style="color:#A9C0CB">A short online application covering your background, interests and preferred practice area.</p></div>
+<div class="st rv d1" style="--c:var(--water)"><div class="d">2</div><span class="y">Session 1</span><h4 style="color:#fff">Your first 30 minutes</h4><p style="color:#A9C0CB">A one-to-one call to build your Mentorship Profile, map your skills and interests, and confirm your practice area.</p></div>
+<div class="st rv d2" style="--c:var(--life)"><div class="d">3</div><span class="y">Month 1</span><h4 style="color:#fff">Seedling</h4><p style="color:#A9C0CB">Assess your landscape and define the problem. The first assignment is carried out in your own community.</p></div>
+<div class="st rv d3" style="--c:var(--gold)"><div class="d">4</div><span class="y">Month 2</span><h4 style="color:#fff">Sapling</h4><p style="color:#A9C0CB">Carry out the core work and measure the results, with regular feedback from your mentor.</p></div>
+<div class="st rv" style="--c:var(--soil)"><div class="d">5</div><span class="y">Month 3</span><h4 style="color:#fff">Canopy</h4><p style="color:#A9C0CB">Develop a fundable plan, present it to your cohort and receive your certificate.</p></div>
+</div>
+<p class="rv" style="margin-top:28px;color:#A9C0CB">Assignments, submissions and mentor feedback are managed in <a href="/canopy/" style="color:var(--gold)!important;font-weight:700">My Canopy</a>, which works on any phone.</p>
+</div></section>
+
+<section id="outcomes"><div class="wrap">
+<div class="sec-head"><div class="rv"><span class="eyebrow"><i><b></b><b></b><b></b><b></b></i>What you gain</span><h2 class="h2">Outcomes that <span class="gold">outlast the programme.</span></h2></div><p class="lead rv d1">Every assignment is designed to remain useful after day 90: to employers, funders and the mentee&rsquo;s own community.</p></div>
+<div class="zm-gets">
+<div class="zm-get rv" style="--c:var(--life)"><span class="ic"><svg><use href="#zi-coins" /></svg></span><h4>A route to income</h4><p>A costed, fundable plan, and eligibility for paid field assignments with Zingira Pesa.</p></div>
+<div class="zm-get rv d1" style="--c:var(--water)"><span class="ic"><svg><use href="#zi-ledger" /></svg></span><h4>Work you can show</h4><p>Three completed assignments, such as a land-cover map, a natural capital account or a funding proposal.</p></div>
+<div class="zm-get rv d2" style="--c:var(--gold)"><span class="ic"><svg><use href="#zi-check" /></svg></span><h4>A certificate</h4><p>A Seedling to Canopy certificate naming your practice area and project, signed by Dr Moffatt Ngugi.</p></div>
+<div class="zm-get rv d3" style="--c:var(--soil)"><span class="ic"><svg><use href="#zi-globe" /></svg></span><h4>A network</h4><p>Lasting links with your cohort, your mentor and young professionals working across Africa.</p></div>
+</div>
+</div></section>
+
+<section class="dark"><div class="wrap"><div class="zm-net">
+<div>
+<span class="eyebrow rv"><i><b></b><b></b><b></b><b></b></i>A growing movement</span>
+<h2 class="h2 rv" style="color:#fff">A network for <span class="gold">local climate action.</span></h2>
+<p class="lead rv d1" style="color:#A9C0CB">Climate commitments are agreed at global negotiations, but they are delivered in villages, farms and forests. Each cohort expands a network of young professionals equipped to turn those commitments into local action.</p>
+</div>
+<ul class="rv d1">
+<li style="--c:var(--life)"><span class="d"></span><span><b>Community-based by design</b>Mentees remain in their own communities and landscapes, wherever they are in Africa.</span></li>
+<li style="--c:var(--water)"><span class="d"></span><span><b>A platform for dialogue and action</b>Cohort sessions where mentees share findings and agree practical next steps.</span></li>
+<li style="--c:var(--gold)"><span class="d"></span><span><b>From mentee to partner</b>Outstanding graduates may become Zingira Pesa ground partners in their area.</span></li>
+</ul>
+</div></div></section>
+
+<section class="zp-contact" id="apply"><div class="wrap"><div class="zp-cgrid">
+<div class="zp-cinfo">
+<span class="eyebrow"><i><b></b><b></b><b></b><b></b></i>Apply</span>
+<h2 class="h2 rv" style="margin-bottom:18px">Apply for the <span class="gold">next cohort.</span></h2>
+<p class="rv" style="margin-bottom:10px">Apply as a mentee, or offer your expertise as a mentor. Applications take about five minutes.</p>
+<div class="c rv"><span class="ic" style="background:var(--life-l);color:var(--life-d)!important"><svg><use href="#zi-check" /></svg></span><span><small>Cost</small><b>Fully funded</b><span>Supported by sponsors and partners</span></span></div>
+<div class="c rv"><span class="ic" style="background:var(--water-l);color:var(--water)!important"><svg><use href="#zi-pin" /></svg></span><span><small>Format</small><b>Online, community-based</b><span>Mentor sessions on Google Meet, updates on WhatsApp</span></span></div>
+<div class="c rv"><span class="ic" style="background:var(--soil-l);color:var(--soil)!important"><svg><use href="#zi-mail" /></svg></span><span><small>Questions</small><b>moffattngugi@zingirapesa.com</b><span>We respond within one week</span></span></div>
+<a class="c rv" href="/canopy/" style="text-decoration:none"><span class="ic" style="background:var(--life);color:#fff!important"><svg><use href="#zi-arrow" /></svg></span><span><small>Current mentees</small><b>Log in to My Canopy</b><span>Assignments, submissions and feedback</span></span></a>
+</div>
+<form class="zp-form rv d1" id="zpm-form" novalidate="novalidate">
+<h3>Apply to Seedling to Canopy</h3>
+<p>Fields marked * are required.</p>
+<div class="zm-role" role="radiogroup" aria-label="I am applying as">
+<label><input type="radio" name="role" value="Mentee" checked="checked" /><span><b>Mentee</b>I would like to be mentored</span></label>
+<label><input type="radio" name="role" value="Mentor" /><span><b>Mentor</b>I would like to mentor young people</span></label>
+</div>
+<div class="r2"><label for="zpm-name">Full name *<input id="zpm-name" name="name" autocomplete="name" /></label><label for="zpm-phone">WhatsApp number *<input id="zpm-phone" name="phone" type="tel" autocomplete="tel" placeholder="+254 7…" /></label></div>
+<div class="r2"><label for="zpm-email"><span data-l="Email" data-m="Email *">Email</span><input id="zpm-email" name="email" type="email" autocomplete="email" /></label><label for="zpm-country">Country *<select id="zpm-country" name="country"><option value="">Choose…</option><option>Kenya</option><option>Nigeria</option><option>Mozambique</option><option>Uganda</option><option>Tanzania</option><option>Rwanda</option><option>Ethiopia</option><option>Ghana</option><option>South Africa</option><option>United States</option><option>Another country</option></select></label></div>
+<label for="zpm-town">Town, county or state *<input id="zpm-town" name="town" placeholder="e.g. Embu, Ibadan, Beira" /></label>
+<div id="zpm-mentee">
+<div class="r2"><label for="zpm-age">Age *<select id="zpm-age" name="age"><option value="">Choose…</option><option>Under 18</option><option>18–20</option><option>21–24</option><option>25–30</option><option>Over 30</option></select></label><label for="zpm-stage">Current stage *<select id="zpm-stage" name="stage"><option value="">Choose…</option><option>Completed secondary school</option><option>At college or university</option><option>Graduated from college or university</option><option>Employed or running a business</option></select></label></div>
+<label for="zpm-study">Field of study<input id="zpm-study" name="study" placeholder="e.g. KCSE, Forestry, Economics" /></label>
+</div>
+<div id="zpm-mentor" hidden="hidden">
+<label for="zpm-org">Organisation and role *<input id="zpm-org" name="org" placeholder="e.g. Programme Manager, Kenya Forest Service" /></label>
+</div>
+<label style="margin-bottom:4px"><span id="zpm-area-l">Preferred practice area *</span></label>
+<div class="zm-pick" id="zpm-area">
+<label><input type="radio" name="area" value="Natural Capital Accounting" /><span style="--c:#1B76BD"><i></i>Natural Capital Accounting</span></label>
+<label><input type="radio" name="area" value="Climate Finance Advisory" /><span style="--c:#9A7420"><i></i>Climate Finance Advisory</span></label>
+<label><input type="radio" name="area" value="Carbon &amp; Biodiversity Markets" /><span style="--c:#2E9A4D"><i></i>Carbon &amp; Biodiversity Markets</span></label>
+<label><input type="radio" name="area" value="Geospatial Intelligence &amp; MRV" /><span style="--c:#1E8BC6"><i></i>Geospatial Intelligence &amp; MRV</span></label>
+<label><input type="radio" name="area" value="Climate-Smart Food Systems" /><span style="--c:#A35F2C"><i></i>Climate-Smart Food Systems</span></label>
+<label><input type="radio" name="area" value="Policy, ESG &amp; Safeguards" /><span style="--c:#11303F"><i></i>Policy, ESG &amp; Safeguards</span></label>
+<label style="grid-column:1/-1" id="zpm-undecided"><input type="radio" name="area" value="Not sure yet" /><span style="--c:#8A97A3"><i></i>Undecided: I would like guidance in my first session</span></label>
+</div>
+<div id="zpm-mentee2">
+<label for="zpm-passion">Your interests and strengths *<textarea id="zpm-passion" name="passion" rows="3" placeholder="e.g. Fieldwork and photography; good with data and community engagement."></textarea></label>
+<label for="zpm-problem">An environmental challenge in your community you would like to address *<textarea id="zpm-problem" name="problem" rows="3" placeholder="e.g. Riverside trees are being cleared for charcoal, and the river now dries up earlier each year."></textarea></label>
+<label for="zpm-time">Can you commit around three hours a week for 90 days? *<select id="zpm-time" name="time"><option value="">Choose…</option><option>Yes</option><option>Not sure yet</option></select></label>
+<div class="r2" id="zpm-parent" hidden="hidden"><label for="zpm-pname">Parent or guardian&rsquo;s name *<input id="zpm-pname" name="pname" /></label><label for="zpm-pphone">Their phone number *<input id="zpm-pphone" name="pphone" type="tel" /></label></div>
+</div>
+<div id="zpm-mentor2" hidden="hidden">
+<label for="zpm-help">Your experience and how you would like to contribute *<textarea id="zpm-help" name="help" rows="3" placeholder="e.g. Ten years in forest carbon projects; happy to review mentee plans and run one cohort session."></textarea></label>
+<label for="zpm-avail">Time available *<select id="zpm-avail" name="avail"><option value="">Choose…</option><option>One or two hours a month</option><option>Three to four hours a month</option><option>More than four hours a month</option></select></label>
+</div>
+<label for="zpm-heard">How did you hear about us?<select id="zpm-heard" name="heard"><option value="">Choose…</option><option>LinkedIn</option><option>WhatsApp</option><option>Instagram or Facebook</option><option>X or YouTube</option><option>A friend or colleague</option><option>Our website</option></select></label>
+<input type="text" name="website" id="zpm-website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400" id="zpm-consent-l" class="zpm-agree"><input type="checkbox" id="zpm-consent" style="flex:0 0 24px;width:24px;height:24px;min-width:24px;margin:1px 0 0;accent-color:#2E9A4D;cursor:pointer" /> <span>I agree that Zingira Pesa may keep my details to process this application. They will not be shared without my permission. See our <a href="/privacy-policy/" style="color:var(--water)!important">privacy policy</a>.</span></label>
+<p class="zm-msg" id="zpm-msg" role="alert" hidden="hidden"></p>
+<button class="btn btn-life" type="submit" id="zpm-send">Submit application <svg><use href="#zi-arrow" /></svg></button>
+</form>
+<div class="zp-form" id="zpm-done" hidden><h3>Application received, <span id="zpm-first"></span>.</h3><p id="zpm-done-p"></p><p>In the meantime, explore our <a href="/insights/" style="color:var(--water)!important;font-weight:700">free tools and articles</a>.</p></div>
+</div></div></section>
+
+<section id="sponsor" style="background:var(--paper,#F6F3EC)"><div class="wrap">
+<div class="sec-head"><div class="rv"><span class="eyebrow"><i><b></b><b></b><b></b><b></b></i>Sponsor a cohort</span><h2 class="h2">Back Africa&rsquo;s <span class="gold">green workforce.</span></h2></div><p class="lead rv d1">Companies, brands and foundations can fund a named cohort in the places where they work, and receive results they can report.</p></div>
+<div class="zm-tiers">
+<div class="zm-tier rv"><h4>Seedling cohort</h4><div class="big">5 <small>mentees</small></div><span>90 days</span><ul><li>One location</li><li>One of the six areas</li><li>Day-90 results report</li></ul></div>
+<div class="zm-tier hi rv d1"><span class="tag">Most popular</span><h4>Canopy cohort</h4><div class="big">10 <small>mentees</small></div><span>90 days</span><ul><li>Up to two locations</li><li>Up to two areas</li><li>Public showcase of the mentees&rsquo; work</li></ul></div>
+<div class="zm-tier rv d2"><h4>Annual partner</h4><div class="big">40 <small>mentees</small></div><span>12 months · four cohorts</span><ul><li>Locations and areas you choose</li><li>Co-branded reporting through the year</li><li>Places for your staff to mentor</li></ul></div>
+</div>
+<div class="zm-gives">
+<div class="rv"><b>A named cohort</b><p>&ldquo;Seedling to Canopy, powered by your organisation&rdquo; on materials and certificates.</p></div>
+<div class="rv d1"><b>Results you can report</b><p>Mentees completed, assignments delivered, grants applied for and income generated.</p></div>
+<div class="rv d2"><b>Your people and places</b><p>Cohorts placed where you work, with optional roles for your staff as mentors or judges.</p></div>
+</div>
+</div></section>
+
+<section style="background:#fff" id="faq"><div class="wrap" style="max-width:860px">
+<div class="sec-head center"><div class="rv"><span class="eyebrow"><i><b></b><b></b><b></b><b></b></i>Questions</span><h2 class="h2">Before you <span class="gold">apply.</span></h2></div></div>
+<div class="zp-faq rv">
+<details open="open"><summary>Does it cost anything?</summary><p>No. The programme is fully funded for mentees through sponsors and partners.</p></details>
+<details><summary>Do I need experience or a degree?</summary><p>No. The programme is open to anyone who has completed secondary school, and to graduates of any discipline.</p></details>
+<details><summary>How do I choose an area?</summary><p>Select your preferred area on the application. If you are undecided, choose &ldquo;Not sure yet&rdquo; and your mentor will help you decide during the first session.</p></details>
+<details><summary>How much time does it take?</summary><p>Around three hours a week for 90 days, including a monthly 30-minute mentor session and a progress update every two weeks.</p></details>
+<details><summary>Where does it happen?</summary><p>Mentoring takes place online. Assignments are carried out in your own community and submitted through My Canopy on any phone.</p></details>
+<details><summary>Can I become a mentor?</summary><p>Yes. Professionals with experience in any of the six practice areas can apply as a mentor using the same form: select &ldquo;Mentor&rdquo; at the top. Mentors typically give one to four hours a month.</p></details>
+<details><summary>What happens after the 90 days?</summary><p>Mentees present their work, receive a certificate and agree a next step with their mentor, such as a funding application, a paid field assignment or a green enterprise.</p></details>
+</div>
+</div></section>
+
+<section class="zp-band"><div class="wrap"><div class="zp-cta rv">
+<div><h2>Join the next cohort.</h2><p>Apply as a mentee, or partner with us to sponsor a cohort in the communities where you work.</p></div>
+<div class="btns"><a class="btn btn-white" href="#apply">Apply now <svg><use href="#zi-arrow" /></svg></a><a class="btn btn-ghost" href="mailto:moffattngugi@zingirapesa.com?subject=Sponsoring%20a%20Seedling%20to%20Canopy%20cohort">Sponsor a cohort</a></div>
+</div></div></section>
+</div>
+
+<script>
+(function(){
+var A=[
+{k:'nca',n:'Natural Capital Accounting',c:'#1B76BD',ic:'zi-ledger',i:'Measure and value the natural assets a community depends on, from water and soils to forests and fisheries, in terms decision-makers can act on.',m:[['Natural asset inventory','Survey a defined local area and record its forests, wetlands, springs and farmland, with photographs and locations.'],['Valuing ecosystem services','Interview residents on the benefits these assets provide and estimate their monthly value.'],['A natural capital account','A one-page account of assets, their value and the losses they face, with one policy recommendation.']]},
+{k:'finance',n:'Climate Finance Advisory',c:'#9A7420',ic:'zi-coins',i:'Understand how climate and nature projects are costed, structured and financed, and how to connect them with funders.',m:[['Mapping climate finance','Identify five funds or programmes financing climate and nature work in your country, with eligibility and deadlines.'],['Costing a local project','Prepare a full set-up and first-year budget for a small community project, with sourced prices.'],['A funding proposal','Match the project to a funder and present a concise proposal to the cohort.']]},
+{k:'markets',n:'Carbon & Biodiversity Markets',c:'#2E9A4D',ic:'zi-leaf',i:'Learn how forests, soils and biodiversity generate credits, and how projects share that income fairly with communities.',m:[['Forest inventory plot','Establish a sample plot, measure and identify every tree, and record it with photographs and coordinates.'],['Estimating carbon stocks','Convert measurements into tonnes of carbon and research current credit prices.'],['A benefit-sharing plan','Set out who should be consulted and how income from a carbon or biodiversity project should be shared.']]},
+{k:'geo',n:'Geospatial Intelligence & MRV',c:'#1E8BC6',ic:'zi-sat',i:'Use mapping, satellite imagery and field data to track land change, and verify results on the ground.',m:[['Mapping the landscape','Produce a map of your area using open tools such as QGIS or Google Earth.'],['Detecting land-cover change','Compare satellite imagery from two years and verify five points in the field.'],['A monitoring, reporting and verification plan','Design how one change in your area will be measured, reported and verified over time.']]},
+{k:'food',n:'Climate-Smart Food Systems',c:'#A35F2C',ic:'zi-grain',i:'Support farming that withstands drought and floods, and link it to stronger incomes and markets.',m:[['Farm assessment','Assess three farms for crops, soils, water sources and climate-related losses.'],['A climate-smart practice guide','Research one proven practice and produce a guide farmers can follow.'],['A value-chain plan','Show how farmers could earn more from one local product, with prices and buyers.']]},
+{k:'policy',n:'Policy, ESG & Safeguards',c:'#11303F',ic:'zi-policy',i:'Understand the laws and standards that protect people and nature, and how projects and companies are held to account.',m:[['Policy review','Summarise two national environmental laws or policies and how they are enforced.'],['Project safeguards review','Assess how a local development affects land, water and neighbouring communities.'],['An ESG scorecard','Rate the project on environmental, social and governance performance, with three recommendations.']]}
+];
+var tabs=document.getElementById('zm-tabs'),panel=document.getElementById('zm-panel');
+if(tabs&&panel){
+A.forEach(function(a,ix){var b=document.createElement('button');b.type='button';b.className='zm-tab';b.setAttribute('role','tab');b.style.setProperty('--c',a.c);b.innerHTML='<span class="ic"><svg><use href="#'+a.ic+'"/></svg></span><span><small>Area '+(ix+1)+'</small><b>'+a.n.replace('&','&amp;')+'</b></span>';b.onclick=function(){show(ix)};tabs.appendChild(b)});
+function show(ix){var a=A[ix];[].forEach.call(tabs.children,function(t,j){t.setAttribute('aria-selected',j===ix?'true':'false')});panel.style.setProperty('--c',a.c);var st=['Seedling','Sapling','Canopy'];panel.innerHTML='<div class="zm-fade"><div class="top"><span class="k"><svg style="width:16px;height:16px"><use href="#'+a.ic+'"/></svg>Area '+(ix+1)+' of 6</span><h3>'+a.n.replace('&','&amp;')+'</h3><p>'+a.i+'</p></div><div class="zm-months">'+a.m.map(function(m,j){return '<div class="zm-m"><span class="st"><i>'+(j+1)+'</i>Month '+(j+1)+' · '+st[j]+'</span><h4>'+m[0]+'</h4><p>'+m[1]+'</p></div>'}).join('')+'</div><div class="ft"><span>Three assignments, each reviewed by a Zingira Pesa practitioner.</span><a href="/services/#'+a.k+'">About this practice &rarr;</a></div></div>'}
+show(0);
+}
+var f=document.getElementById('zpm-form'); if(!f) return;
+var msg=document.getElementById('zpm-msg'), btn=document.getElementById('zpm-send');
+var $=function(id){return document.getElementById(id)};
+var role=function(){var r=f.querySelector('input[name="role"]:checked');return r?r.value:'Mentee'};
+function setRole(){var m=role()==='Mentor';$('zpm-mentee').hidden=m;$('zpm-mentee2').hidden=m;$('zpm-mentor').hidden=!m;$('zpm-mentor2').hidden=!m;$('zpm-undecided').hidden=m;$('zpm-area-l').textContent=m?'Area you would mentor in *':'Preferred practice area *';var el=f.querySelector('[data-l]');el.textContent=m?el.dataset.m:el.dataset.l;$('zpm-parent').hidden=m||$('zpm-age').value!=='Under 18';clear()}
+[].forEach.call(f.querySelectorAll('input[name="role"]'),function(r){r.addEventListener('change',setRole)});
+$('zpm-age').addEventListener('change',function(){$('zpm-parent').hidden=role()==='Mentor'||this.value!=='Under 18'});
+function clear(){msg.hidden=true;[].forEach.call(f.querySelectorAll('.zm-bad'),function(x){x.classList.remove('zm-bad')})}
+f.addEventListener('input',function(e){var l=e.target.closest('.zm-bad');if(l)l.classList.remove('zm-bad')});
+f.addEventListener('change',function(e){var l=e.target.closest('.zm-bad');if(l)l.classList.remove('zm-bad')});
+function fail(text,el){msg.textContent=text;msg.hidden=false;if(!el){btn.parentNode.insertBefore(msg,btn)}if(el){var box=el.closest('label,.zm-pick')||el;box.classList.add('zm-bad');var row=(innerWidth>720&&box.closest('.r2'))||box;row.parentNode.insertBefore(msg,row.nextSibling);box.scrollIntoView({behavior:'smooth',block:'center'});if(el.focus&&el.tagName!=='DIV')setTimeout(function(){el.focus({preventScroll:true})},350)}}
+f.addEventListener('submit',function(e){
+e.preventDefault();clear();
+var v=function(id){return ($(id).value||'').trim()};var m=role()==='Mentor';
+var need=['zpm-name','zpm-phone'];if(m)need.push('zpm-email');need.push('zpm-country','zpm-town');
+if(m){need.push('zpm-org')}else{need.push('zpm-age','zpm-stage')}
+for(var i=0;i<need.length;i++){if(!v(need[i])){return fail('Please complete this field.',$(need[i]))}}
+if(v('zpm-phone').replace(/\D/g,'').length<9){return fail('Please enter your full WhatsApp number, including the country code.',$('zpm-phone'))}
+if(v('zpm-email')&#038;&#038;!/^\S+@\S+\.\S+$/.test(v('zpm-email'))){return fail('Please check your email address.',$('zpm-email'))}
+var ar=f.querySelector('input[name="area"]:checked');if(!ar||(m&#038;&#038;ar.value==='Not sure yet')){return fail('Please select a practice area.',$('zpm-area'))}
+var more=m?['zpm-help','zpm-avail']:['zpm-passion','zpm-problem','zpm-time'];if(!m&#038;&#038;v('zpm-age')==='Under 18'){more.push('zpm-pname','zpm-pphone')}
+for(var j=0;j<more.length;j++){if(!v(more[j])){return fail('Please complete this field.',$(more[j]))}}
+if(!$('zpm-consent').checked){return fail('Please tick the consent box to continue.',$('zpm-consent'))}
+var fields=m?{'Applying as':'Mentor','Name':v('zpm-name'),'WhatsApp':v('zpm-phone'),'Email':v('zpm-email'),'Country':v('zpm-country'),'Town or county':v('zpm-town'),'Organisation and role':v('zpm-org'),'Area':ar.value,'Experience and contribution':v('zpm-help'),'Time available':v('zpm-avail'),'How they heard':v('zpm-heard'),'Consent':'Yes'}
+:{'Applying as':'Mentee','Name':v('zpm-name'),'WhatsApp':v('zpm-phone'),'Email':v('zpm-email'),'Age':v('zpm-age'),'Country':v('zpm-country'),'Town or county':v('zpm-town'),'Where they are now':v('zpm-stage'),'Studied':v('zpm-study'),'Area':ar.value,'Loves doing and good at':v('zpm-passion'),'Nature problem in their area':v('zpm-problem'),'3 hours a week for 3 months':v('zpm-time'),'How they heard':v('zpm-heard'),'Parent or guardian':v('zpm-pname'),'Parent or guardian phone':v('zpm-pphone'),'Consent':'Yes'};
+Object.keys(fields).forEach(function(k){if(!fields[k])delete fields[k]});
+var name=fields['Name'];btn.disabled=true;var old=btn.innerHTML;btn.textContent='Sending…';
+fetch('/wp-json/ple/v2/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({form:m?'Mentor application':'Mentorship application',fid:m?'mentor':'mentorship',page:location.href,fields:fields,hp:v('zpm-website')})})
+.then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.message||('error '+r.status))})})
+.then(function(){f.hidden=true;$('zpm-first').textContent=name.split(' ')[0];$('zpm-done-p').textContent=m?'Thank you for offering to mentor. Dr Moffatt Ngugi will contact you within one week to discuss how you would like to contribute.':'Thank you for applying. Every application is reviewed, and we will contact you on WhatsApp within one week. Successful applicants are invited to a first 30-minute session.';var d=$('zpm-done');d.hidden=false;d.scrollIntoView({behavior:'smooth',block:'center'})})
+.catch(function(err){btn.disabled=false;btn.innerHTML=old;fail('Sorry, your application did not send ('+err.message+'). Please try again, or email moffattngugi@zingirapesa.com.',null)});
+});
+setRole();
+})();
+</script>
+
