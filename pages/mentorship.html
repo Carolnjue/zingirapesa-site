@@ -271,7 +271,7 @@ var f=document.getElementById('zpm-form'); if(!f) return;
 var msg=document.getElementById('zpm-msg'), btn=document.getElementById('zpm-send');
 var $=function(id){return document.getElementById(id)};
 var role=function(){var r=f.querySelector('input[name="role"]:checked');return r?r.value:'Mentee'};
-function setRole(){var m=role()==='Mentor';$('zpm-mentee').hidden=m;$('zpm-mentee2').hidden=m;$('zpm-mentor').hidden=!m;$('zpm-mentor2').hidden=!m;$('zpm-undecided').hidden=m;$('zpm-area-l').textContent=m?'Area you would mentor in *':'Preferred practice area *';var el=f.querySelector('[data-l]');el.textContent=m?el.dataset.m:el.dataset.l;$('zpm-parent').hidden=m||$('zpm-age').value!=='Under 18';clear()}
+function setRole(){var m=role()==='Mentor';$('zpm-mentee').hidden=m;$('zpm-mentee2').hidden=m;$('zpm-mentor').hidden=!m;$('zpm-mentor2').hidden=!m;$('zpm-undecided').hidden=m;$('zpm-area-l').textContent=m?'Areas you can mentor in (choose all that apply) *':'Preferred practice area *';[].forEach.call(f.querySelectorAll('input[name="area"]'),function(x){if(m&&x.type==='radio'){x.checked=false;x.type='checkbox'}else if(!m&&x.type==='checkbox'){x.checked=false;x.type='radio'}});var el=f.querySelector('[data-l]');el.textContent=m?el.dataset.m:el.dataset.l;$('zpm-parent').hidden=m||$('zpm-age').value!=='Under 18';clear()}
 [].forEach.call(f.querySelectorAll('input[name="role"]'),function(r){r.addEventListener('change',setRole)});
 $('zpm-age').addEventListener('change',function(){$('zpm-parent').hidden=role()==='Mentor'||this.value!=='Under 18'});
 function clear(){msg.hidden=true;[].forEach.call(f.querySelectorAll('.zm-bad'),function(x){x.classList.remove('zm-bad')})}
@@ -286,7 +286,7 @@ if(m){need.push('zpm-org')}else{need.push('zpm-age','zpm-stage')}
 for(var i=0;i<need.length;i++){if(!v(need[i])){return fail('Please complete this field.',$(need[i]))}}
 if(v('zpm-phone').replace(/\D/g,'').length<9){return fail('Please enter your full WhatsApp number, including the country code.',$('zpm-phone'))}
 if(v('zpm-email')&#038;&#038;!/^\S+@\S+\.\S+$/.test(v('zpm-email'))){return fail('Please check your email address.',$('zpm-email'))}
-var ar=f.querySelector('input[name="area"]:checked');if(!ar||(m&#038;&#038;ar.value==='Not sure yet')){return fail('Please select a practice area.',$('zpm-area'))}
+var ars=[].filter.call(f.querySelectorAll('input[name="area"]:checked'),function(x){return !(m&#038;&#038;x.value==='Not sure yet')}).map(function(x){return x.value});var ar={value:ars.join('; ')};if(!ars.length){return fail(m?'Please select at least one area.':'Please select a practice area.',$('zpm-area'))}
 var more=m?['zpm-help','zpm-avail']:['zpm-passion','zpm-problem','zpm-time'];if(!m&#038;&#038;v('zpm-age')==='Under 18'){more.push('zpm-pname','zpm-pphone')}
 for(var j=0;j<more.length;j++){if(!v(more[j])){return fail('Please complete this field.',$(more[j]))}}
 if(!$('zpm-consent').checked){return fail('Please tick the consent box to continue.',$('zpm-consent'))}
