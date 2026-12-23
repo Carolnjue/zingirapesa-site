@@ -79,6 +79,32 @@
 		return '<svg class="zx-topo" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s + '</svg>';
 	}
 
+	/* Four generated motifs drawn from the brand's elements: land, water, data, air. */
+	function motif(i, seed) {
+		var r = seed * 9301 + 49297, rnd = function () { r = (r * 9301 + 49297) % 233280; return r / 233280; };
+		var k = i % 4, s = '', j;
+		if (k === 0) return contour(seed, i);
+		if (k === 1) {
+			var c1 = [110 + rnd() * 80, 120 + rnd() * 100], c2 = [250 + rnd() * 80, 180 + rnd() * 100];
+			for (j = 1; j < 14; j++) {
+				s += '<circle cx="' + c1[0].toFixed(0) + '" cy="' + c1[1].toFixed(0) + '" r="' + (j * 22) + '" fill="none" stroke="currentColor" stroke-width="' + (j % 4 ? 0.8 : 1.6) + '" opacity="' + (0.9 - j * 0.055).toFixed(2) + '"/>';
+				s += '<circle cx="' + c2[0].toFixed(0) + '" cy="' + c2[1].toFixed(0) + '" r="' + (j * 16) + '" fill="none" stroke="currentColor" stroke-width=".7" opacity="' + (0.6 - j * 0.04).toFixed(2) + '"/>';
+			}
+		} else if (k === 2) {
+			for (var y = 0; y < 12; y++) for (var x = 0; x < 15; x++) {
+				var v = 0.5 + 0.5 * Math.sin(x * 0.5 + seed) * Math.cos(y * 0.45 + seed * 0.3) + (rnd() - 0.5) * 0.35;
+				s += '<rect x="' + (14 + x * 26) + '" y="' + (14 + y * 27) + '" width="20" height="20" rx="4" fill="currentColor" opacity="' + Math.max(0.05, Math.min(0.85, v * 0.7)).toFixed(2) + '"/>';
+			}
+		} else {
+			for (j = 0; j < 16; j++) {
+				var d = 'M-10,' + (30 + j * 19), a = 8 + rnd() * 18, ph = rnd() * 6;
+				for (var xx = 0; xx <= 420; xx += 20) d += ' L' + xx + ',' + (30 + j * 19 + Math.sin(xx / 48 + ph + j * 0.35) * a).toFixed(1);
+				s += '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="' + (j % 5 ? 0.9 : 1.8) + '" opacity="' + (0.35 + 0.5 * Math.sin(j / 3)).toFixed(2) + '"/>';
+			}
+		}
+		return '<svg class="zx-topo" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s + '</svg>';
+	}
+
 	/* ------------------------------------------------------------ build chapters */
 	var story = el('div', 'zx-chapters');
 	var chEls = [];
@@ -107,7 +133,7 @@
 			c.nodes.splice(c.nodes.indexOf(fig), 1);
 			fig.remove();
 		} else {
-			art.innerHTML = contour(n * 7 + id.length, n);
+			art.innerHTML = motif(i, n * 7 + id.length);
 		}
 		art.appendChild(el('b', 'zx-num', pad(n)));
 		var ot = el('div', 'zx-ot');
