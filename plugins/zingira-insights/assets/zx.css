@@ -231,3 +231,9 @@ html.zx-lock{overflow:hidden}
 	.zx-modal{place-items:stretch}
 }
 @media(prefers-reduced-motion:reduce){.zx-pre{opacity:1!important;transform:none!important}.zx-art img{transform:none!important}.zx-op.zx-pre .zx-art{clip-path:none!important}}
+
+/* definition box (answers "what is X" at a glance) */
+.zx-story .zx-def,.zi .zx-def{position:relative;margin:28px 0 30px;padding:22px 24px 20px;border-radius:18px;background:#fff;border:1px solid var(--line,#E3EAEC);border-left:6px solid var(--zx,#1B76BD);box-shadow:0 14px 34px -26px rgba(8,32,45,.45)}
+.zi .zx-def>b{display:block;font:800 12px var(--bf);letter-spacing:.16em;text-transform:uppercase;color:var(--zx,#1B76BD);margin-bottom:8px}
+.zi .zx-def p{margin:0 0 10px!important;font-size:17.5px!important;line-height:1.65!important;color:var(--ink,#11303F)!important}
+.zi .zx-def p:last-child{margin:0!important;font-size:14px!important;color:var(--mute,#5A6E7A)!important}
