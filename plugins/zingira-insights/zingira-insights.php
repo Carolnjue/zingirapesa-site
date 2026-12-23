@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Zingira Insights
  * Description: Story layout for Zingira Pesa Insights articles (chapters, reading route, listen mode, quizzes, in-page tools, highlight sharing) and a private, cookie-free traffic report.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: Pentarch Systems Solutions
  * Text Domain: zingira-insights
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZX_VER', '1.0.1' );
+define( 'ZX_VER', '1.0.2' );
 define( 'ZX_URL', plugin_dir_url( __FILE__ ) );
 define( 'ZX_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -112,8 +112,8 @@ final class ZX_Insights {
 		if ( ! self::is_embed() ) {
 			return;
 		}
-		echo '<style id="zx-embed">html{scroll-padding-top:0!important}#wpadminbar,header,.site-header,.pagelayer-header,[class*="topbar"],[class*="top-bar"],footer,.site-footer,.pagelayer-footer,.zp-float,.zp-fab,[class*="cookieadmin"],[id*="cookieadmin"],.zv-cue,.crumb,.zi-sec .zi-cta,.zv-next,a[href*="wa.me"][style*="fixed"],.zp-wa,.zp-li,#zp-top,.scrollup,.zi-hero .zi-meta{display:none!important}html,body{margin-top:0!important;padding-top:0!important}.zp-ph,.zi-hero{min-height:0!important;height:auto!important;padding:28px 0 22px!important}.zp-ph .zi-hbg,.zp-ph .zi-hov{display:none!important}.zp-ph,.zp-ph *{color:var(--ink)!important}.zp-ph{background:var(--paper)!important}.zp-ph h1{font-size:clamp(24px,3vw,34px)!important;margin:0!important}.zp-ph .sub{display:none!important}.bar4{display:none!important}</style>';
-		echo '<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&a.host===location.host&&!/[?&]zx=embed/.test(a.href)&&a.getAttribute("href").charAt(0)!=="#"){a.target="_top"}},true);</script>';
+		echo '<style id="zx-embed">html{scroll-padding-top:0!important;margin-top:0!important}#wpadminbar,header,.site-header,.pagelayer-header,[class*="topbar"],[class*="top-bar"],footer,.site-footer,.pagelayer-footer,[class*="cookieadmin"],[id*="cookieadmin"],.zv-cue,.crumb,.zi-cta,.zv-next{display:none!important}body{padding-top:0!important;margin-top:0!important}.zp-ph,.zi-hero{min-height:0!important;height:auto!important;padding-top:36px!important;padding-bottom:30px!important}</style>';
+		echo '<script>window.addEventListener("load",function(){document.querySelectorAll("body *").forEach(function(n){var p=getComputedStyle(n).position;if(p==="fixed"){n.style.setProperty("display","none","important")}})});document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&a.host===location.host&&!/[?&]zx=embed/.test(a.href)&&a.getAttribute("href").charAt(0)!=="#"){a.target="_top"}},true);</script>';
 	}
 
 	/* ---------------------------------------------------------- analytics */

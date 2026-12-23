@@ -64,7 +64,7 @@ html.zx-lock{overflow:hidden}
 .zx-story .zx-num{position:absolute;left:22px;bottom:6px;z-index:2;font:600 clamp(96px,11vw,150px)/1 var(--hf)!important;letter-spacing:-.04em;color:color-mix(in srgb,var(--zx,#1B76BD) 10%,transparent)!important;-webkit-text-stroke:1.6px var(--zx,#1B76BD);pointer-events:none}
 .zx-story .zx-t1 .zx-num{-webkit-text-stroke-color:#56B4E5;color:rgba(86,180,229,.08)!important}
 .zx-story .zx-photo .zx-num{color:rgba(255,255,255,.14)!important;-webkit-text-stroke:1.5px rgba(255,255,255,.9)}
-.zx-cap{position:absolute;right:16px;bottom:14px;left:45%;z-index:2;font:500 12px/1.4 var(--bf);color:rgba(255,255,255,.88);text-align:right}
+.zx-story .zx-cap{position:absolute;right:16px;bottom:14px;left:45%;z-index:2;font:500 12px/1.4 var(--bf)!important;color:rgba(255,255,255,.9)!important;text-align:right}
 .zx-k{display:inline-flex;align-items:center;gap:10px;font:800 12px/1 var(--bf);letter-spacing:.18em;text-transform:uppercase;color:var(--zx,#1B76BD)}
 .zx-k i{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.6}
 .zx-story .zx-ot h2{font-family:var(--hf)!important;font-weight:600;font-size:clamp(32px,3.8vw,52px)!important;line-height:1.06!important;letter-spacing:-.015em;color:var(--ink,#11303F)!important;margin:14px 0 16px!important}
@@ -216,6 +216,7 @@ html.zx-lock{overflow:hidden}
 	.zx-rbtn{width:100%}
 	.zx-rbtn button{flex:1;justify-content:center;padding:10px 14px 10px 10px}
 	.zx-art{height:190px}
+	.zx-story .zx-cap{display:none}
 	.zx-story .zx-ot .zx-stand{font-size:17.5px!important}
 	.zx-bar{left:68px;right:78px;bottom:12px}
 	.zx-bt{flex:1;min-width:0}
