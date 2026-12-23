@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Zingira Insights
  * Description: Story layout for Zingira Pesa Insights articles (chapters, reading route, listen mode, quizzes, in-page tools, highlight sharing) and a private, cookie-free traffic report.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Pentarch Systems Solutions
  * Text Domain: zingira-insights
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZX_VER', '1.0.0' );
+define( 'ZX_VER', '1.0.1' );
 define( 'ZX_URL', plugin_dir_url( __FILE__ ) );
 define( 'ZX_DIR', plugin_dir_path( __FILE__ ) );
 
