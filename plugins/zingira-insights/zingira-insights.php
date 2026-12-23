@@ -2,14 +2,14 @@
 /**
  * Plugin Name: Zingira Insights
  * Description: Story layout for Zingira Pesa Insights articles (chapters, reading route, listen mode, quizzes, in-page tools, highlight sharing) and a private, cookie-free traffic report.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Author: Pentarch Systems Solutions
  * Text Domain: zingira-insights
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZX_VER', '1.0.3' );
+define( 'ZX_VER', '1.0.4' );
 define( 'ZX_URL', plugin_dir_url( __FILE__ ) );
 define( 'ZX_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -124,7 +124,7 @@ final class ZX_Insights {
 	}
 
 	public static function maybe_install() {
-		if ( get_option( 'zx_db' ) !== '1' ) {
+		if ( get_option( 'zx_db' ) !== '2' ) {
 			self::install();
 		}
 	}
@@ -152,7 +152,8 @@ final class ZX_Insights {
 			KEY path (path)
 			) $c;"
 		);
-		update_option( 'zx_db', '1', false );
+		$wpdb->query( "DELETE FROM $t WHERE path='/zx-selftest/'" ); // phpcs:ignore
+		update_option( 'zx_db', '2', false );
 		if ( ! wp_next_scheduled( 'zx_prune' ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'zx_prune' );
 		}
@@ -279,7 +280,7 @@ final class ZX_Insights {
 		$days = isset( $_GET['d'] ) ? max( 1, min( 365, (int) $_GET['d'] ) ) : 30; // phpcs:ignore
 		$from = gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$tot   = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) v, AVG(depth) dp, SUM(fin) f, AVG(NULLIF(secs,0)) s FROM $t WHERE t>=%s", $from ) );
+		$tot   = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) v, AVG(depth) dp, SUM(fin) f, AVG(NULLIF(secs,0)) s, SUM(path REGEXP '^/insights/[a-z0-9-]+/$' AND path NOT IN ('/insights/tools/','/insights/glossary/','/insights/publications/')) a FROM $t WHERE t>=%s", $from ) );
 		$daily = $wpdb->get_results( $wpdb->prepare( "SELECT DATE(t) d, COUNT(*) v FROM $t WHERE t>=%s GROUP BY DATE(t) ORDER BY d", $from ), OBJECT_K );
 		$pages = $wpdb->get_results( $wpdb->prepare( "SELECT path, COUNT(*) v, AVG(depth) dp, SUM(fin) f, AVG(NULLIF(secs,0)) s FROM $t WHERE t>=%s GROUP BY path ORDER BY v DESC LIMIT 40", $from ) );
 		$refs  = $wpdb->get_results( $wpdb->prepare( "SELECT ref, src, COUNT(*) v FROM $t WHERE t>=%s GROUP BY ref, src ORDER BY v DESC LIMIT 200", $from ) );
@@ -324,7 +325,7 @@ final class ZX_Insights {
 			<div class="zx-k">
 				<div><b><?php echo number_format_i18n( (int) $tot->v ); ?></b><span>page views</span></div>
 				<div><b><?php echo (int) round( (float) $tot->dp ); ?>%</b><span>average scroll depth</span></div>
-				<div><b><?php echo (int) round( 100 * (int) $tot->f / $v ); ?>%</b><span>of article views read to the end</span></div>
+				<div><b><?php echo $tot->a ? (int) round( 100 * (int) $tot->f / max( 1, (int) $tot->a ) ) . '%' : '–'; ?></b><span>of article views read to the end</span></div>
 				<div><b><?php echo $tot->s ? esc_html( gmdate( 'i:s', (int) $tot->s ) ) : '–'; ?></b><span>average time on page (min:sec)</span></div>
 			</div>
 			<div class="zx-bars" title="Page views per day"><?php foreach ( $ser as $d => $n ) : ?><i style="height:<?php echo (int) round( 100 * $n / $max ); ?>%" title="<?php echo esc_attr( $d . ': ' . $n ); ?>"></i><?php endforeach; ?></div>
