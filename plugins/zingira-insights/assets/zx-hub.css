@@ -1,0 +1,8 @@
+/* Insights hub: filter bar stays in reach while browsing */
+.zx-hub #articles{padding-top:56px}
+.zx-hub .zi-filter{position:sticky;top:calc(var(--zp-hh,74px) - 1px);z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:12px 0;margin-bottom:22px;border-bottom:1px solid var(--line,#E3EAEC)}
+.zx-hub .zi-filter button small{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:rgba(17,48,63,.08);font:700 11px var(--bf);color:inherit}
+.zx-hub .zi-filter button.on small{background:rgba(255,255,255,.22)}
+.zx-hub .zx-browse{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font:700 14px var(--bf);color:#fff!important;text-decoration:none!important;padding:12px 18px;border:1px solid rgba(255,255,255,.4);border-radius:99px;transition:background .25s}
+.zx-hub .zx-browse:hover{background:rgba(255,255,255,.14)}
+@media(max-width:640px){.zx-hub .zi-filter{position:static}.zx-hub .zx-browse{margin:10px 0 0}}

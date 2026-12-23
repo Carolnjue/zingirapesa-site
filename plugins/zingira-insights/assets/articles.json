@@ -1,0 +1,484 @@
+{
+"what-is-natural-capital-accounting": {
+"tools": [
+"natural-capital-accounting-readiness-check",
+"natural-capital-balance-sheet"
+],
+"quiz": [
+{
+"q": "When did the UN Statistical Commission adopt the SEEA Ecosystem Accounting framework?",
+"a": "March 2021",
+"w": [
+"September 2015",
+"December 2022"
+],
+"y": "SEEA Ecosystem Accounting was adopted in March 2021 and is now the global standard."
+},
+{
+"q": "How does natural capital accounting measure assets?",
+"a": "In physical units first, then in money",
+"w": [
+"In money only",
+"Only through satellite imagery"
+],
+"y": "Physical measures (hectares, tonnes, cubic metres) come first; monetary values are built on top of them."
+},
+{
+"q": "Which question is natural capital accounting designed to answer?",
+"a": "Is the asset base growing or quietly depreciating?",
+"w": [
+"What will the carbon price be next year?",
+"Which donor should fund the project?"
+],
+"y": "The three questions are what we have, what it gives us, and whether we are drawing it down."
+}
+]
+},
+"ground-truthing-kenya-rangelands": {
+"tools": [
+"rangeland-carrying-capacity-calculator"
+],
+"quiz": [
+{
+"q": "On the same plots, how did live vegetation cover change from the dry to the wet season?",
+"a": "47.7% to 77.8%",
+"w": [
+"23.4% to 46.1%",
+"37.1% to 21.9%"
+],
+"y": "Live cover rose by about 30 percentage points. Grass cover roughly doubled and bare ground fell."
+},
+{
+"q": "How many permanent, GNSS-marked plots were resurveyed?",
+"a": "12",
+"w": [
+"100",
+"155"
+],
+"y": "12 permanent plots gave 360 paired observations across Kajiado, Kilifi and Kwale."
+},
+{
+"q": "Why do satellite products need ground-truthing?",
+"a": "A pixel averages everything inside it; a plot records what is really there",
+"w": [
+"Satellites cannot detect grass at all",
+"Field data is always cheaper than satellite data"
+],
+"y": "Mixed pixels, cloud and fast seasonal change all introduce error that field plots can catch."
+}
+]
+},
+"one-health-landscapes": {
+"tools": [
+"one-health-landscape-screener"
+],
+"quiz": [
+{
+"q": "Which agencies endorsed the common One Health definition in December 2021?",
+"a": "WHO, FAO, WOAH and UNEP",
+"w": [
+"The World Bank and IMF",
+"The African Union and the European Union"
+],
+"y": "The four agencies endorsed the definition from the One Health High-Level Expert Panel."
+},
+{
+"q": "How large did the HEARTH initiative grow?",
+"a": "17 projects in 12 countries",
+"w": [
+"5 projects in 3 countries",
+"40 projects in 20 countries"
+],
+"y": "HEARTH launched in December 2019 and grew to 17 projects in 12 countries."
+},
+{
+"q": "Why is One Health also a natural capital question?",
+"a": "A degraded landscape becomes a future cost to clinics, vets and households",
+"w": [
+"Because hospitals own most rangeland",
+"Because health budgets pay for conservation"
+],
+"y": "Health outcomes follow the condition of the land that people, livestock and wildlife share."
+}
+]
+},
+"carbon-biodiversity-credits-africa": {
+"tools": [
+"carbon-project-revenue-estimator",
+"kenya-carbon-benefit-sharing-calculator"
+],
+"quiz": [
+{
+"q": "What does one carbon credit represent?",
+"a": "One tonne of CO₂-equivalent reduced or removed",
+"w": [
+"One hectare of forest protected",
+"One tree planted"
+],
+"y": "A carbon credit is a tradable certificate for one tonne of CO₂-equivalent kept out of, or removed from, the atmosphere."
+},
+{
+"q": "What does additionality test?",
+"a": "Whether the benefit would have happened anyway",
+"w": [
+"Whether the carbon stays stored for decades",
+"Whether each tonne is counted only once"
+],
+"y": "If the benefit would have happened anyway, the credit is not real. Permanence and double counting are separate tests."
+},
+{
+"q": "Which credits are buyers increasingly paying more for?",
+"a": "High-integrity, recent and well-rated credits",
+"w": [
+"The cheapest credits available",
+"Older vintages from before 2015"
+],
+"y": "Buyers pay a premium for integrity and walk away from weak credits."
+}
+]
+},
+"ocean-data-finance-gap": {
+"tools": [
+"mangrove-blue-carbon-estimator"
+],
+"quiz": [
+{
+"q": "Where was the side event on the data–finance gap held?",
+"a": "At the 11th Our Ocean Conference in Mombasa, June 2026",
+"w": [
+"At COP28 in Dubai",
+"At the UN Ocean Conference in Lisbon"
+],
+"y": "Moffatt moderated the official side event on 17 June 2026, convened with WRI and Data4Moz."
+},
+{
+"q": "According to the article, what usually stops good coastal projects being paid for?",
+"a": "The gap between data and money",
+"w": [
+"A lack of any data",
+"A lack of any money"
+],
+"y": "Communities already collect data and funders have money; the missing link is turning one into the other."
+},
+{
+"q": "What is the right order of the pipeline?",
+"a": "Community data → standardised evidence → investable project → finance",
+"w": [
+"Finance → project → evidence → data",
+"Evidence → finance → community data → project"
+],
+"y": "Money only flows when every step connects to the next."
+}
+]
+},
+"climate-smart-food-systems-african-cities": {
+"tools": [
+"natural-capital-balance-sheet"
+],
+"quiz": [
+{
+"q": "How many Africans are projected to live in cities by 2050?",
+"a": "About 1.4 billion",
+"w": [
+"About 400 million",
+"About 3 billion"
+],
+"y": "That is roughly double today's urban population."
+},
+{
+"q": "What is the 'triple win' of climate-smart agriculture?",
+"a": "Productivity, adaptation and mitigation",
+"w": [
+"Exports, subsidies and tariffs",
+"Irrigation, fertiliser and machinery"
+],
+"y": "Higher yields, stronger resilience and lower emissions together."
+},
+{
+"q": "What does the article identify as the main bottleneck?",
+"a": "Finance, not plans",
+"w": [
+"A lack of plans",
+"A lack of farmland"
+],
+"y": "Most countries have climate-smart agriculture plans; far fewer have funded them."
+}
+]
+},
+"rangelands-key-resource-areas-satellite": {
+"tools": [
+"rangeland-carrying-capacity-calculator"
+],
+"quiz": [
+{
+"q": "What share of the studied rangeland did key resource areas cover?",
+"a": "1.4%",
+"w": [
+"14%",
+"40%"
+],
+"y": "165 key resource areas covered about 2,941 km², around 1.4% of the area, yet carry most of the dry-season value."
+},
+{
+"q": "What are key resource areas?",
+"a": "Small patches that keep producing forage and water when the rest has failed",
+"w": [
+"Large commercial ranches",
+"Protected national parks"
+],
+"y": "Swamps, river valleys and spring-fed hills that herds and wildlife fall back on in the dry season."
+},
+{
+"q": "How were the areas identified?",
+"a": "From herders, ranchers and officials, mapped on the ground and checked against 22 years of satellite records",
+"w": [
+"From satellite images alone",
+"From national census data"
+],
+"y": "29 community and expert sessions across nine districts, combined with long-term satellite vegetation data."
+}
+]
+},
+"human-wildlife-coexistence-natural-capital": {
+"tools": [
+"human-wildlife-conflict-cost-calculator"
+],
+"quiz": [
+{
+"q": "How many conflict incidents did the Kenya Wildlife Service record from July 2023 to June 2025?",
+"a": "26,641",
+"w": [
+"2,664",
+"266,410"
+],
+"y": "Including 255 deaths and 725 injuries."
+},
+{
+"q": "About how much of their time are Amboseli's elephants reported to spend outside the park?",
+"a": "About 80%",
+"w": [
+"About 20%",
+"About 50%"
+],
+"y": "Most wildlife lives on land owned by group ranches, conservancies and smallholders."
+},
+{
+"q": "Why is coexistence a balance-sheet issue?",
+"a": "Costs land on households at the park edge while benefits spread across the national economy",
+"w": [
+"Because wildlife is sold on stock markets",
+"Because parks pay no tax"
+],
+"y": "When both columns are measured and shared, keeping corridors open starts to pay."
+}
+]
+},
+"people-first-climate-nature-goals": {
+"tools": [
+"kenya-carbon-benefit-sharing-calculator"
+],
+"quiz": [
+{
+"q": "Where was the people-first commentary published?",
+"a": "In One Earth (2025), led by Project Drawdown",
+"w": [
+"In Nature (2015)",
+"In The Lancet (2020)"
+],
+"y": "Moffatt co-authored it with an international team led by Project Drawdown."
+},
+{
+"q": "What does a people-first approach do?",
+"a": "Chooses the climate and nature actions that deliver for people fastest",
+"w": [
+"Puts carbon targets ahead of livelihoods",
+"Treats poverty as a separate agenda"
+],
+"y": "Environmental benefits build up over time while people's needs are met quickly."
+},
+{
+"q": "Under a people-first lens, which mangrove project ranks higher?",
+"a": "One that feeds a fishing community and stores carbon",
+"w": [
+"One that only stores carbon",
+"One that fences the coast off"
+],
+"y": "Household income, food security and health belong in the same results framework as tonnes and hectares."
+}
+]
+},
+"tnfd-nature-related-disclosure-africa": {
+"tools": [
+"tnfd-leap-nature-risk-screener"
+],
+"quiz": [
+{
+"q": "When did the TNFD publish its final recommendations?",
+"a": "September 2023",
+"w": [
+"March 2021",
+"October 2026"
+],
+"y": "More than 830 organisations in 57 countries have since committed to TNFD-aligned reporting."
+},
+{
+"q": "What does LEAP stand for?",
+"a": "Locate, Evaluate, Assess, Prepare",
+"w": [
+"Learn, Engage, Act, Publish",
+"Locate, Estimate, Audit, Publish"
+],
+"y": "LEAP is the TNFD's integrated approach for assessing nature-related issues."
+},
+{
+"q": "What did the ISSB agree in April 2026?",
+"a": "To propose nature-related requirements as an IFRS Practice Statement building on TNFD",
+"w": [
+"To abandon nature-related reporting",
+"To make TNFD mandatory in every country immediately"
+],
+"y": "An exposure draft was planned for October 2026."
+}
+]
+},
+"mrv-measurement-reporting-verification": {
+"tools": [
+"carbon-project-revenue-estimator",
+"rangeland-carrying-capacity-calculator"
+],
+"quiz": [
+{
+"q": "What did Kenya's Climate Change (Carbon Markets) Regulations, 2024 add?",
+"a": "National requirements such as project approval, a carbon registry and benefit-sharing",
+"w": [
+"A ban on all land-based carbon projects",
+"A tax on every satellite image used in MRV"
+],
+"y": "They sit on top of the standard MRV that carbon standards already require."
+},
+{
+"q": "What are the three layers of good MRV?",
+"a": "Remote sensing, field plots and community data",
+"w": [
+"Budgets, audits and invoices",
+"Drones, interviews and press releases"
+],
+"y": "The layers check each other."
+},
+{
+"q": "Which of these is a common MRV failure?",
+"a": "Comparing a wet-season image with a dry-season one",
+"w": [
+"Using permanent GNSS-located plots",
+"Having results independently verified"
+],
+"y": "Season mismatches can make change look larger or smaller than it is."
+}
+]
+},
+"nature-finance-africa": {
+"tools": [
+"carbon-project-revenue-estimator",
+"natural-capital-balance-sheet"
+],
+"quiz": [
+{
+"q": "What did the Kunming-Montreal Global Biodiversity Framework set as a finance target?",
+"a": "At least US$200 billion a year for biodiversity by 2030",
+"w": [
+"US$20 billion a year by 2050",
+"US$2 trillion a year by 2025"
+],
+"y": "Including at least US$30 billion a year in international flows to developing countries."
+},
+{
+"q": "How do most nature finance deals reach financial close?",
+"a": "By blending public, concessional and private money",
+"w": [
+"With private money only",
+"With grants only"
+],
+"y": "Public and concessional money can accept slow returns; private money needs a revenue stream it can verify."
+},
+{
+"q": "Kenya's best-known payment for ecosystem services example is around which place?",
+"a": "Lake Naivasha",
+"w": [
+"Lake Turkana",
+"Mount Elgon"
+],
+"y": "Downstream water users have paid upstream farmers to manage land that protects the water."
+}
+]
+},
+"seedling-to-canopy": {
+"tools": [],
+"quiz": [
+{
+"q": "How long is the Seedling to Canopy mentorship?",
+"a": "90 days",
+"w": [
+"One year",
+"Two weeks"
+],
+"y": "Three months: Seedling, Sapling and Canopy."
+},
+{
+"q": "What are the three stages of the programme?",
+"a": "Seedling, Sapling, Canopy",
+"w": [
+"Plan, Do, Review",
+"Learn, Earn, Return"
+],
+"y": "Each month builds towards a fundable plan for the mentee's own community."
+},
+{
+"q": "How many practice areas can a mentee choose from?",
+"a": "Six",
+"w": [
+"Three",
+"Ten"
+],
+"y": "Each pathway mirrors one of Zingira Pesa's six practices."
+}
+]
+},
+"_tools": {
+"natural-capital-accounting-readiness-check": [
+"Natural capital accounting readiness check",
+"See how ready your ministry, county or company is to start natural capital accounts."
+],
+"natural-capital-balance-sheet": [
+"Natural capital balance sheet sketcher",
+"Sketch the natural assets on a landscape and what they are worth each year."
+],
+"rangeland-carrying-capacity-calculator": [
+"Rangeland carrying capacity calculator",
+"Work out how many livestock a piece of rangeland can carry through the year."
+],
+"one-health-landscape-screener": [
+"One Health landscape screener",
+"Screen a landscape for shared risks to people, livestock and wildlife."
+],
+"carbon-project-revenue-estimator": [
+"Carbon project revenue estimator",
+"Estimate what a nature-based carbon project could earn, and when."
+],
+"kenya-carbon-benefit-sharing-calculator": [
+"Kenya carbon benefit-sharing calculator",
+"See how revenue from a land-based carbon project is shared under Kenya's rules."
+],
+"mangrove-blue-carbon-estimator": [
+"Mangrove blue carbon estimator",
+"Estimate the carbon stored and gained by protecting or restoring mangroves."
+],
+"human-wildlife-conflict-cost-calculator": [
+"Human-wildlife conflict cost calculator",
+"Put a figure on what living alongside wildlife costs a household or community."
+],
+"tnfd-leap-nature-risk-screener": [
+"Nature risk (TNFD LEAP) quick screener",
+"Run a first pass on where your business or portfolio depends on nature."
+]
+}
+}
